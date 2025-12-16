@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>iCarly Dress-Up Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#eee; text-align:center; }
+    h1 { color:#ff4fd8; }
+    .character { margin:20px; }
+    img { max-width:200px; }
+    .btn { margin:5px; padding:10px; border:none; border-radius:8px; cursor:pointer; }
+    .sign { display:inline-block; margin:20px; padding:20px; background:#222; border-radius:10px; font-size:24px; }
+  </style>
+</head>
+<body>
+  <h1>Dress Up Carly!</h1>
+  <div class="character">
+    <img id="carly" src="https://upload.wikimedia.org/wikipedia/en/0/0d/ICarly_logo.png" alt="Carly">
+  </div>
+  <div>
+    <button class="btn" onclick="changeOutfit('https://upload.wikimedia.org/wikipedia/en/1/1a/Spencer_Shay.png')">Outfit 1</button>
+    <button class="btn" onclick="changeOutfit('https://upload.wikimedia.org/wikipedia/en/3/3f/Freddie_Benson.png')">Outfit 2</button>
+    <button class="btn" onclick="changeOutfit('https://upload.wikimedia.org/wikipedia/en/0/0d/ICarly_logo.png')">Outfit 3</button>
+  </div>
+  <br>
+  <button class="btn" onclick="rateOutfit()">Rate Outfit</button>
+  <div id="ratings"></div>
+
+  <script>
+    function changeOutfit(imgUrl){
+      document.getElementById("carly").src = imgUrl;
+    }
+
+    function rateOutfit(){
+      const ratings = ["GOOD","BAD"];
+      const samRating = ratings[Math.floor(Math.random()*ratings.length)];
+      const freddieRating = ratings[Math.floor(Math.random()*ratings.length)];
+      document.getElementById("ratings").innerHTML = `
+        <div class="sign">Sam: ${samRating}</div>
+        <div class="sign">Freddie: ${freddieRating}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
